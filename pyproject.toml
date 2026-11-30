@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "what-depth-models-see"
+version = "1.0.0"
+description = "Code behind the blog post 'What do depth models see differently?': eighteen open depth models under one protocol, and a look inside the networks."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Abdulmajid Murad" }]
+requires-python = ">=3.12"
+# Versions the post used are in requirements.lock; these are lower bounds. The models' own code is
+# cloned by scripts/clone_repos.sh, and their extra dependencies are in the lock file.
+dependencies = [
+    "what-vision-models-see @ git+https://github.com/Abdulmajid-Murad/what-vision-models-see@v1.0.0",
+    "torch>=2.15",
+    "torchvision>=0.29",
+    "transformers>=5.22",
+    "diffusers>=0.43",
+    "timm>=1.0.31",
+    "huggingface_hub>=2.4",
+    "safetensors>=0.8",
+    "einops>=0.8",
+    "numpy>=2.5",
+    "scipy>=1.18",
+    "pillow>=13",
+    "opencv-python-headless>=5",
+    "matplotlib>=3.11",
+    "h5py>=3.16",
+    "pyarrow",
+    "av",
+]
+
+[project.urls]
+Post = "https://amurad.com/blog/what-depth-models-see/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = ["lab", "out"]
+
+[tool.ruff.lint]
+# Errors only: undefined names, unused imports, syntax. The code is not reformatted.
+select = ["E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# Names bound in the enclosing function before the inner function runs and deleted after: not undefined.
+"src/depthbench/inside/readout.py" = ["F821"]
+# Unused locals kept as they were when the post's numbers were made.
+"src/depthbench/datasets/flsea.py" = ["F841"]
+"src/depthbench/report/charts.py" = ["F841"]
+"src/depthbench/report/figures.py" = ["F841"]

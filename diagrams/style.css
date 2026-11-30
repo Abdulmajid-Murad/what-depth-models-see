@@ -1,0 +1,466 @@
+/* The architecture cards of "What do depth models see differently?". They
+   are drawn by build.mjs, which copies these rules (without the comments)
+   into each SVG file, so that every file can be opened by itself; that is
+   why the colors are written out here and not taken from variables. In the
+   post the cards sit as inline SVG and use the post's fonts. Every class
+   starts with dd- so that these rules do not touch the training diagrams of
+   the vision posts (dg-). */
+
+svg.dg[data-kit='depth'] {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+}
+
+.dd-card {
+  fill: #141c19;
+}
+
+.dd-rule {
+  stroke: #2a372f;
+  stroke-width: 1;
+}
+
+/* Text */
+.dd-t {
+  fill: #b2bcb3;
+  font-size: 10.5px;
+  font-weight: 450;
+}
+
+.dd-t--title {
+  fill: #f1f0e8;
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 440;
+  letter-spacing: -0.02em;
+}
+
+.dd-t--tag,
+.dd-t--edge,
+.dd-t--sub,
+.dd-t--num,
+.dd-t--pill,
+.dd-t--chip,
+.dd-t--glyph,
+.dd-t--badge {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.dd-t--tag {
+  fill: #92a195;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dd-t--edge {
+  fill: #f1f0e8;
+  font-size: 8.6px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dd-t--label {
+  fill: #f1f0e8;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.dd-t--head {
+  fill: #f1f0e8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dd-t--sub {
+  font-size: 8.6px;
+}
+
+.dd-t--num {
+  fill: #f1f0e8;
+  font-size: 8.6px;
+  font-weight: 500;
+}
+
+.dd-t--note {
+  font-size: 10px;
+}
+
+.dd-t--fact {
+  font-size: 10.5px;
+}
+
+.dd-t--pill {
+  fill: #e2e6dc;
+  font-size: 8.6px;
+}
+
+.dd-t--chip {
+  fill: #141c19;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.dd-t--glyph {
+  fill: #141c19;
+  font-size: 7.4px;
+  font-weight: 500;
+}
+
+.dd-t--badge {
+  fill: #141c19;
+  font-size: 7.6px;
+  font-weight: 500;
+}
+
+.dd-t.dd-tone-bright {
+  fill: #f1f0e8;
+}
+
+.dd-t.dd-tone-dim {
+  fill: #7d8b81;
+}
+
+.dd-t.dd-tone-need {
+  fill: #141c19;
+  font-weight: 500;
+}
+
+.dd-t.dd-tone-on {
+  fill: #141c19;
+  font-weight: 500;
+}
+
+.dd-t.dd-tone-off {
+  fill: #56655b;
+}
+
+/* Header marks. Family colors = the chart palette's slots 1-5 (vfm.charts HUES), checked with
+   a color-vision validator against the background color #101715: CVD separation 8.4, normal 19.3, contrast >= 3:1. */
+.dd-fam {
+  stroke: none;
+}
+
+.dd-fam-a {
+  fill: #3987e5;
+}
+
+.dd-fam-b {
+  fill: #d95926;
+}
+
+.dd-fam-c {
+  fill: #199e70;
+}
+
+.dd-fam-d {
+  fill: #c98500;
+}
+
+.dd-fam-e {
+  fill: #d55181;
+}
+
+.dd-notrun {
+  fill: #2a2420;
+  stroke: #f08e66;
+  stroke-width: 1;
+}
+
+.dd-badge {
+  fill: #f1f0e8;
+  stroke: #141c19;
+  stroke-width: 1.2;
+}
+
+/* Input */
+.dd-frame {
+  fill: #cdd4c6;
+}
+
+.dd-frame-ink {
+  fill: #7c8a80;
+}
+
+.dd-pic--back .dd-frame {
+  fill: #8f9a8f;
+  stroke: #141c19;
+  stroke-width: 1;
+}
+
+.dd-pic--back .dd-frame-ink {
+  fill: #66736a;
+}
+
+.dd-ref {
+  fill: none;
+  stroke: #f1f0e8;
+  stroke-width: 1.3;
+  stroke-dasharray: 2.4 1.8;
+}
+
+.dd-noise {
+  fill: #53615a;
+}
+
+.dd-speck {
+  fill: #e6eadf;
+}
+
+.dd-pill {
+  fill: #1a2420;
+  stroke: #7c8a80;
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.dd-pill--need {
+  fill: #e2e6dc;
+  stroke: #e2e6dc;
+  stroke-dasharray: none;
+}
+
+/* Encoders: the outline says where the weights came from, the fill what
+   training did to them. */
+.dd-box {
+  stroke-width: 1.4;
+  fill-opacity: 0.08;
+}
+
+.dd-box--frozen,
+.dd-box--lora {
+  fill-opacity: 0;
+}
+
+.dd-cell {
+  stroke-width: 0;
+  fill-opacity: 0.6;
+}
+
+.dd-cell.dd-cell--frozen,
+.dd-cell.dd-cell--lora {
+  fill-opacity: 0;
+  stroke-width: 0.7;
+  stroke-opacity: 0.6;
+}
+
+.dd-cell.dd-cell--adapter {
+  fill-opacity: 0.85;
+  stroke-width: 0;
+}
+
+.dd-headbox {
+  stroke-width: 1.2;
+}
+
+/* Origins */
+.dd-o-dinov2 {
+  fill: #8fd18a;
+  stroke: #8fd18a;
+}
+
+.dd-o-dinov2r {
+  fill: #4fc6c0;
+  stroke: #4fc6c0;
+}
+
+.dd-o-dinov3 {
+  fill: #e6c35c;
+  stroke: #e6c35c;
+}
+
+.dd-o-imagenet {
+  fill: #c49a76;
+  stroke: #c49a76;
+}
+
+.dd-o-sd2 {
+  fill: #ef9ac4;
+  stroke: #ef9ac4;
+}
+
+.dd-o-video {
+  fill: #b08cf2;
+  stroke: #b08cf2;
+}
+
+.dd-o-edit {
+  fill: #f2925f;
+  stroke: #f2925f;
+}
+
+.dd-o-flux {
+  fill: #f2697c;
+  stroke: #f2697c;
+}
+
+.dd-o-scratch {
+  fill: #e2e6dc;
+  stroke: #e2e6dc;
+}
+
+/* Across frames and taps */
+.dd-band {
+  fill: #6fa8ff;
+}
+
+.dd-band--register {
+  fill: none;
+  stroke: #6fa8ff;
+  stroke-width: 0.8;
+}
+
+.dd-tap {
+  fill: none;
+  stroke: #f1f0e8;
+  stroke-width: 1;
+}
+
+.dd-tap-head {
+  fill: #f1f0e8;
+}
+
+.dd-fuse {
+  stroke: #f1f0e8;
+  stroke-width: 1.4;
+  stroke-dasharray: 2 1.6;
+}
+
+/* Heads */
+.dd-head {
+  fill: #1d2823;
+  stroke: #56655b;
+  stroke-width: 1;
+}
+
+.dd-loop {
+  fill: none;
+  stroke: #f1f0e8;
+  stroke-width: 1.2;
+}
+
+.dd-loop-head {
+  fill: #f1f0e8;
+}
+
+/* Output glyphs: one shape and color per kind of output */
+.dd-g-rel {
+  color: #e8c170;
+}
+
+.dd-g-met {
+  color: #8fd8b0;
+}
+
+.dd-g-geo {
+  color: #9cc3ea;
+}
+
+.dd-g-cam {
+  color: #c9b3f0;
+}
+
+.dd-g-aux {
+  color: #c5ccc3;
+}
+
+.dd-g-tile,
+.dd-g-fill {
+  fill: currentcolor;
+}
+
+.dd-g-line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.dd-g-ring {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.2;
+}
+
+.dd-g-dots {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 3;
+}
+
+/* Training */
+.dd-kind {
+  fill: none;
+  stroke: #3a4840;
+  stroke-width: 1;
+}
+
+.dd-kind--on {
+  fill: #cdd4c6;
+  stroke: #cdd4c6;
+}
+
+/* Connections */
+.dd-e {
+  fill: none;
+  stroke: #aeb8ad;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dd-e--weights {
+  stroke-width: 1.6;
+}
+
+.dd-e--builds {
+  stroke-dasharray: 3.5 3;
+}
+
+.dd-head-arrow {
+  fill: #aeb8ad;
+}
+
+/* The lineage map. These come after the origin colors on purpose: an edge
+   or a base node takes its stroke from its origin class and overrides its
+   fill here. */
+.dd-edge {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.dd-edge--builds {
+  stroke: #8d988f;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2.6;
+}
+
+.dd-base {
+  fill: #141c19;
+  stroke-width: 1.6;
+}
+
+.dd-node {
+  stroke: #141c19;
+  stroke-width: 1.4;
+}
+
+.dd-node--minor {
+  fill: #141c19;
+  stroke: #7d8b81;
+  stroke-width: 1.2;
+}
+
+.dd-leader {
+  fill: none;
+  stroke: #34433a;
+  stroke-width: 0.8;
+  stroke-dasharray: 0.8 2.6;
+  stroke-linecap: round;
+}

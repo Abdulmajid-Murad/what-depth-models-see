@@ -1,0 +1,9 @@
+# Cloned model code, weights, datasets, predictions and results (DEPTH_LAB) and the figures (DEPTH_OUT)
+/lab/
+/out/
+__pycache__/
+*.egg-info/
+build/
+node_modules/
+package-lock.json
+.venv/
