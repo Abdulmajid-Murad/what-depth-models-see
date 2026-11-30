@@ -24,7 +24,8 @@ Downloaded by `python -m depthbench.fetch` (revisions pinned in `src/depthbench/
 | VGGT | `facebook/VGGT-1B` | CC BY-NC 4.0 |
 | VGGT-Ω | `facebook/VGGT-Omega` (gated) | FAIR noncommercial research license, which also covers outputs |
 | Marigold V2, Lotus-2, Iris-Z small, DepthCrafter, π⁴ | see [large_models/README.md](large_models/README.md) | see the model cards |
-| Extra rows (Depth Anything V2 S, DA3 G, π³X, DPT-Large, Distill-Any-Depth L, Lotus, Pixel-Perfect Depth) | see `src/depthbench/fetch.py` | see the model cards |
+| Extra rows (Depth Anything V2 S, DA3 G, π³X, DPT-Large, Distill-Any-Depth L, Lotus, Pixel-Perfect Depth) | see `src/depthbench/fetch.py` and, for Lotus, `adapters/lotus.py` | see the model cards |
+| DINOv2 L, DINOv3 L (weight comparison and probes of `depthbench.inside`) | `facebook/dinov2-large`, `facebook/dinov3-vitl16-pretrain-lvd1689m` (gated) | Apache-2.0, DINOv3 License |
 
 ## Model code
 
@@ -32,7 +33,7 @@ Downloaded by `python -m depthbench.fetch` (revisions pinned in `src/depthbench/
 | --- | --- |
 | [DepthAnything/Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2) | Depth Anything V2 |
 | [ByteDance-Seed/depth-anything-3](https://github.com/ByteDance-Seed/depth-anything-3) | DA3 Mono, DA3 Metric, DA3 |
-| [apple/ml-depth-pro](https://github.com/apple/ml-depth-pro) | Depth Pro, and the boundary metric the tests compare with |
+| [apple-aiml-research/ml-depth-pro](https://github.com/apple-aiml-research/ml-depth-pro) | Depth Pro, and the boundary metric the tests compare with |
 | [apple-aiml-research/ml-depth-pro-2](https://github.com/apple-aiml-research/ml-depth-pro-2) | Depth Pro 2 |
 | [lpiccinelli-eth/UniDepth](https://github.com/lpiccinelli-eth/UniDepth) | UniDepth V2 |
 | [microsoft/MoGe](https://github.com/microsoft/MoGe) (with utils3d-moge, pipeline and FlexGEMM from its lock) | MoGe-2, MoGe-3 |

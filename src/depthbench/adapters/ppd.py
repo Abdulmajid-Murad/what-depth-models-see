@@ -35,8 +35,8 @@ class PPDAdapter(Adapter):
         try:
             from ppd.models.ppd import PixelPerfectDepth
 
-            semantics = hf_hub_download("depth-anything/Depth-Anything-V2-Large", "depth_anything_v2_vitl.pth")
-            weights = hf_hub_download("gangweix/Pixel-Perfect-Depth", "ppd.pth")
+            semantics = hf_hub_download("depth-anything/Depth-Anything-V2-Large", "depth_anything_v2_vitl.pth", revision="cbbb86a30c")
+            weights = hf_hub_download("gangweix/Pixel-Perfect-Depth", "ppd.pth", revision="be33763bc1")
             model = PixelPerfectDepth(semantics_model="DA2", semantics_pth=semantics, sampling_steps=int(self.options.get("steps", 4)))
             missing, unexpected = model.load_state_dict(torch.load(weights, map_location="cpu"), strict=False)
         finally:

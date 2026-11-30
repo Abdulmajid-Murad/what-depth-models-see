@@ -117,10 +117,11 @@ python -m depthbench.evaluate canyon lotus-2 image        # -> lab/results/canyo
 python -m depthbench.evaluate spring-50 pi4 video
 ```
 
-The post's numbers on the 60 FLSea frames (Lotus-2, Iris-Z and Marigold V2 within 5%, DepthCrafter within
-25%) are the means over frames in `pooled` under the row's `primary` alignment, e.g.
-`pooled["affine-log/d105"]`. The clip `winch` has no true depth and is not scored; its five rows join the
-post's opening video through `depthbench.report.figures` (`LARGE_ROWS`).
+The post's numbers on the 60 FLSea frames are shares of pixels whose depth, after the fit, lies within 5%
+of the true depth (Lotus-2, Iris-Z and Marigold V2) or within 25% (DepthCrafter): the means over frames in
+`pooled` under the row's `primary` alignment, e.g. `pooled["affine-log/d105"]` (`d125` for 25%). The clip
+`winch` has no true depth and is not scored; its five rows join the post's opening video through
+`depthbench.report.figures` (`LARGE_ROWS`).
 
 ## depthbench settings that ran on the larger GPU
 

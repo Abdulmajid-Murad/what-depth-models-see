@@ -28,7 +28,7 @@ class Pi3XAdapter(_MultiView):
         self.add_repo_to_path()
         from pi3.models.pi3x import Pi3X
 
-        weights = hf_hub_download("yyfz233/Pi3X", "model.safetensors")
+        weights = hf_hub_download("yyfz233/Pi3X", "model.safetensors", revision="bb1deea4d7")
         model = Pi3X.from_pretrained(str(Path(weights).parent))
         model.disable_multimodal()
         # the conv heads decode 64 frames at a time (the model's _chunked_conv_head); a 35-frame clip piece

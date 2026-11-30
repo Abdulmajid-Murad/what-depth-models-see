@@ -21,7 +21,9 @@ import numpy as np
 import torch
 from safetensors import safe_open
 
-HUB = common.Path.home() / ".cache" / "huggingface" / "hub"
+from huggingface_hub.constants import HF_HUB_CACHE  # noqa: E402
+
+HUB = common.Path(HF_HUB_CACHE)
 OUT = common.RESULTS / "inside" / "drift"
 
 

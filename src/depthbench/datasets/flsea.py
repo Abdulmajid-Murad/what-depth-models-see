@@ -5,7 +5,8 @@ the original file names: capture timestamps in units of 100 ns. Rows are sorted 
 split; each shard is a contiguous stretch of one recording (checked).
 
     python -m depthbench.datasets.flsea index                # file names of every shard, by range reads (mirror-index.json)
-    python -m depthbench.datasets.flsea plan                 # recordings from time gaps; which shards make the subsets
+    python -m depthbench.datasets.flsea plan                 # recordings from time gaps (recordings.json)
+    python -m depthbench.datasets.flsea choose               # which shards and frames make the subsets (subsets.json)
     python -m depthbench.datasets.flsea fetch                # the chosen shards
     python -m depthbench.datasets.flsea extract              # frames as PNG + depth as float32 .npy under data/flsea/frames/
     python -m depthbench.datasets.flsea clip                 # the clip `canyon` (below)
@@ -15,7 +16,7 @@ train-00010-of-00109 (Canyons, Flatiron, from 2021-06-10 06:09:11 UTC), 0:05 to 
 p1 under clips/canyon/: frames/000001.png ..., depth/000001.npy (meters, NaN where there is none) and
 p1.mp4. Its frames and depth maps are under CC BY-NC-SA 4.0: credit Randall and Treibitz when showing them.
 
-Subsets (decided in `plan`, written to subsets.json):
+Subsets (chosen by `choose`, written to subsets.json):
   flsea-500       500 frames from shards spread over the recordings (sequences of consecutive frames)
   flsea-heldout   500 frames from other shards of other places, for the depth readout (depthbench.inside.readout)
 The mirror has no intrinsics: metric rows use their own focal estimates here.

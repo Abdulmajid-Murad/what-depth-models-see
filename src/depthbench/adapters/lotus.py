@@ -19,6 +19,7 @@ from huggingface_hub import snapshot_download
 from .base import Adapter, Output
 
 REPO_ID = "jingheya/lotus-depth-g-v2-1-disparity"
+REVISION = "5a6f234319"  # the weights the post used
 
 
 class LotusAdapter(Adapter):
@@ -45,7 +46,7 @@ class LotusAdapter(Adapter):
         if stub:
             del sys.modules["tensorboard"]
 
-        path = snapshot_download(REPO_ID)
+        path = snapshot_download(REPO_ID, revision=REVISION)
         dtype = torch.float16 if self.precision == "fp16" else torch.float32
         self.pipe = LotusGPipeline.from_pretrained(path, torch_dtype=dtype).to(self.device)
         self.pipe.set_progress_bar_config(disable=True)

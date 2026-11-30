@@ -180,7 +180,11 @@ def main():
     folder = Path(a.preview) if a.preview else common.PUBLIC / "charts"
     folder.mkdir(parents=True, exist_ok=True)
     for name in a.names or CHARTS:
-        svg = CHARTS[name]()
+        try:
+            svg = CHARTS[name]()
+        except FileNotFoundError as error:
+            print(name, "no data yet:", error.filename)
+            continue
         if svg is None:
             print(name, "no data yet")
             continue

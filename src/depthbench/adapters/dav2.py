@@ -22,6 +22,8 @@ CONFIGS = {
     "b": dict(encoder="vitb", features=128, out_channels=[96, 192, 384, 768], repo="depth-anything/Depth-Anything-V2-Base"),
     "l": dict(encoder="vitl", features=256, out_channels=[256, 512, 1024, 1024], repo="depth-anything/Depth-Anything-V2-Large"),
 }
+# The weights the post used (depthbench.fetch); Base was not run.
+REVISIONS = {"depth-anything/Depth-Anything-V2-Small": "03876f8651", "depth-anything/Depth-Anything-V2-Large": "cbbb86a30c"}
 
 
 class DAv2Adapter(Adapter):
@@ -38,7 +40,7 @@ class DAv2Adapter(Adapter):
 
         cfg = dict(CONFIGS[self.size])
         repo = cfg.pop("repo")
-        weights = hf_hub_download(repo, f"depth_anything_v2_{cfg['encoder']}.pth")
+        weights = hf_hub_download(repo, f"depth_anything_v2_{cfg['encoder']}.pth", revision=REVISIONS.get(repo))
         model = DepthAnythingV2(**cfg)
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True), strict=True)
         self.model = model.to(self.device).eval()

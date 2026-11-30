@@ -34,19 +34,26 @@ LAB = common.LAB
 COMPAT = LAB / "vfm-compat"
 
 
+def _link(link, target) -> None:
+    if link.is_symlink() and common.Path(link.readlink()) != target:
+        link.unlink()  # made before VFM_LAB pointed at the vision repository's lab folder
+    if not link.exists() and not link.is_symlink():
+        link.symlink_to(target)
+
+
 def setup():
+    missing = [name for name in ("ade", "nyu", "spair") if not (common.VFM_LAB / "probes" / name).exists()]
+    if missing:
+        raise SystemExit(f"{common.VFM_LAB / 'probes'} has no {', '.join(missing)}: run `python -m vfm.probes.data ade nyu "
+                         "spair` in the vision repository and set VFM_LAB to its lab folder")
     (COMPAT / "probes").mkdir(parents=True, exist_ok=True)
     for name in ("ade", "nyu", "spair"):
-        link = COMPAT / "probes" / name
-        if not link.exists():
-            link.symlink_to(common.VFM_LAB / "probes" / name)
-    if not (COMPAT / "datasets").exists():
-        (COMPAT / "datasets").symlink_to(common.VFM_LAB / "datasets")
+        _link(COMPAT / "probes" / name, common.VFM_LAB / "probes" / name)
+    _link(COMPAT / "datasets", common.VFM_LAB / "datasets")
     for name in ("results", "bank"):
         target = LAB / "probes" / name
         target.mkdir(parents=True, exist_ok=True)
-        if not (COMPAT / "probes" / name).exists():
-            (COMPAT / "probes" / name).symlink_to(target)
+        _link(COMPAT / "probes" / name, target)
     print("vfm-compat ready:", sorted(p.name for p in (COMPAT / "probes").iterdir()))
 
 

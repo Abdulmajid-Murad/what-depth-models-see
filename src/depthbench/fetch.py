@@ -73,6 +73,10 @@ def fetch(key: str) -> None:
                       f"{str(error)[:200]}", flush=True)
                 if "404" in str(error) or "EntryNotFound" in type(error).__name__:
                     break
+                if type(error).__name__ == "GatedRepoError" or any(code in str(error) for code in ("401 Client", "403 Client")):
+                    print(f"{repo} is gated: accept its license on the Hub, log in with `hf auth login`, run again; "
+                          "skipped", flush=True)
+                    break
                 time.sleep(min(300, 10 * attempt))
         else:
             raise SystemExit(f"giving up on {repo}/{filename}")

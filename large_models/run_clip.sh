@@ -129,7 +129,7 @@ lotus2_env() {  # the versions the post used; OpenCV's headless build in place o
   cd "$E" && noconfig_uv venv "$E/lotus-2" --python 3.10 &&
   noconfig_uv pip install --python "$E/lotus-2/bin/python" torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121 &&
   noconfig_uv pip install --python "$E/lotus-2/bin/python" numpy==1.26.4 matplotlib==3.10.0 peft==0.14.0 protobuf==5.29.0 sentencepiece==0.2.0 \
-    opencv-python-headless==4.11.0.86 huggingface-hub==0.36.0 diffusers==0.32.2 omegaconf==2.3.0 tabulate==0.9.0 transformers accelerate &&
+    opencv-python-headless==4.11.0.86 huggingface-hub==0.36.0 diffusers==0.32.2 omegaconf==2.3.0 tabulate==0.9.0 transformers==4.57.6 accelerate &&
   "$E/lotus-2/bin/python" -c "import torch, diffusers, peft, transformers; print('torch', torch.__version__, torch.cuda.is_available(), 'diffusers', diffusers.__version__, 'transformers', transformers.__version__)"
 }
 lotus2_weights() {  # FLUX.1-dev is gated; infer.py fetches the LoRA weights itself, at their first use

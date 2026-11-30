@@ -36,7 +36,7 @@ MODELS = {
     "da3-mono-l": ("depth-anything/DA3MONO-LARGE", "f465978e61", "da3mono-large"),
     "da3-metric-l": ("depth-anything/DA3METRIC-LARGE", "4010e39f36", "da3metric-large"),
     "da3-l": ("depth-anything/DA3-LARGE-1.1", "0e109ae307", "da3-large"),
-    "da3-g": ("depth-anything/DA3-GIANT-1.1", None, "da3-giant"),
+    "da3-g": ("depth-anything/DA3-GIANT-1.1", "72ee9f89ce", "da3-giant"),
 }
 
 

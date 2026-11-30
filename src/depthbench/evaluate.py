@@ -5,10 +5,9 @@
 
 Reads pred/<SET>/<KEY>/<SETTING>/*.npz (+ meta.json), writes
   results/<SET>/<KEY>/<SETTING>.json   per-sequence and pooled values, bootstrap intervals over sequences
-  results/<SET>/<KEY>/<SETTING>.npz    per-frame arrays, and with --maps the aligned inverse depth and
-                                       the signed log error at 384x216 for the agreement analysis
---prune deletes the prediction files afterwards except the first frame... (benchmarks are scored on the
-fly and not kept), keeping meta.json.
+  results/<SET>/<KEY>/<SETTING>.npz    per-frame arrays
+On the sets of BIG_SETS each sequence's prediction file is deleted once it is scored (meta.json stays), by
+hand as well as with --watch.
 
 Per frame (scope "frame"): accuracy under every alignment (raw only for metric rows); under the primary
 alignment (affine-inv; affine-log for log-depth rows) also accuracy by region and by range, boundary

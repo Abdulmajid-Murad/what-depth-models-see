@@ -28,6 +28,7 @@ MODELS = {
     "vda-s": ("depth-anything/Video-Depth-Anything-Small", "video_depth_anything_vits.pth", "vits", False),
     "vda-metric-l": ("depth-anything/Metric-Video-Depth-Anything-Large", "metric_video_depth_anything_vitl.pth", "vitl", True),
 }
+REVISIONS = {"vda-l": "7aafbcb5c6"}  # the weights the post used (depthbench.fetch); the others were not run
 
 
 class VDAAdapter(Adapter):
@@ -41,7 +42,7 @@ class VDAAdapter(Adapter):
         from video_depth_anything.video_depth import VideoDepthAnything
 
         repo, filename, encoder, metric = MODELS[self.key]
-        weights = hf_hub_download(repo, filename)
+        weights = hf_hub_download(repo, filename, revision=REVISIONS.get(self.key))
         model = VideoDepthAnything(**CONFIGS[encoder], metric=metric)
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True), strict=True)
         self.model = model.to(self.device).eval()

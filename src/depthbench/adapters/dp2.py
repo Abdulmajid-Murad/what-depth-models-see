@@ -26,7 +26,7 @@ from safetensors.torch import load_file
 
 from .base import Adapter, Output, to_numpy
 
-REVISIONS = {"S": None, "B": None, "L": "849dc54612", "H": None}
+REVISIONS = {"S": "903a1c1ade", "B": "85e67fdfb7", "L": "849dc54612", "H": "68426c789f"}
 FOCAL_REVISION = "622659d44a"
 
 
